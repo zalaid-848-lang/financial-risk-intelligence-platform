@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "financial-risk-intelligence-platform"
+version = "0.1.0"
+description = "Credit risk, payment fraud, and AML modeling with shared model governance"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dynamic = ["dependencies"]
+
+[project.scripts]
+frip = "frip.cli:main"
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
